@@ -54,17 +54,16 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
-/* Not table-layout:fixed, and not width:100%. Fixed layout divides the
- * available width by the number of columns, so a board with many statuses
- * squeezes each to a few dozen pixels and the card text wraps one character
- * per line. Auto layout alone is no better: cells size to their content, so
- * the column holding the longest subject becomes twice as wide as its
- * neighbours. Every column is therefore pinned to the same explicit width and
- * the board scrolls sideways. */
+/* Fixed layout gives every column the same width, which keeps columns even
+ * whatever their content. The table fills the board, but never narrower than
+ * --ea-column-min per column: past that the board scrolls sideways. The column
+ * count comes from the view (style="--ea-columns: N"). */
 .ea-board-table {
+  --ea-column-min: 220px;
   border-collapse: separate;
   border-spacing: 6px 0;
-  width: auto;
+  table-layout: fixed;
+  width: max(100%, calc(var(--ea-columns, 1) * var(--ea-column-min) + (var(--ea-columns, 1) + 1) * 6px));
 }
 
 .ea-column-header {
@@ -77,9 +76,6 @@
   text-align: left;
   vertical-align: middle;
   white-space: nowrap;
-  width: 300px;
-  min-width: 300px;
-  max-width: 300px;
 }
 
 .ea-column-name { margin-right: 6px; }
@@ -124,9 +120,7 @@
  * backlog reuses the class, and an unscoped fixed width made each drop zone
  * wider than the lane containing it and overlap its neighbour. */
 .ea-board-table .ea-cell {
-  width: 300px;
-  min-width: 300px;
-  max-width: 300px;
+  width: auto;
 }
 
 .ea-cell.ea-cell-hover { background: color-mix(in srgb, #3d7ec4 13%, var(--oc-white, #fff)); box-shadow: inset 0 0 0 2px #9dbde8; }

@@ -26,7 +26,7 @@
 <div id="ea-board"
      class="ea-board"
      data-ea-board="1">
-  <table class="ea-board-table">
+  <table class="ea-board-table" style="--ea-columns: <%= @board_columns.size %>">
     <thead>
       <% expert_agile_header_rows(@board_columns).each do |row| %>
         <tr>
